@@ -307,7 +307,7 @@ const AICheerleader = ({ posts, moods }: { posts: Gratitude[], moods: Mood[] }) 
         </div>
         
         <Sparkles className="w-10 h-10 mx-auto mb-6 text-yellow-200" />
-        <h2 className="text-3xl font-serif mb-6">가족 응원단장</h2>
+        <h2 className="text-3xl font-serif mb-6">가족 응원단장</h2><p className="text-sm mb-4 opacity-90">기기 내부 문구 추천 · 가족 기록은 AI 서비스로 전송하지 않습니다.</p>
         
         <div className="max-w-2xl mx-auto mb-8 min-h-[80px] flex items-center justify-center">
           {loading ? (

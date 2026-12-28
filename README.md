@@ -1,20 +1,48 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Family Bloom — 로컬 교육용 가족 기록 앱
 
-# Run and deploy your AI Studio app
+## 실행
+1. Node.js 및 npm 설치
+2. `npm install`
+3. `npm run dev`로 로컬 앱 시작
+4. 실행 로그에 표시된 localhost 주소에서 확인
 
-This contains everything you need to run your app locally.
+가상 감사 기록, 추억, 활동 및 기분을 SQLite 파일에 저장합니다. 인증과 사용자별 권한은 구현되지 않았으므로 실제 가족·아동 정보를 넣지 마세요.
 
-View your app in AI Studio: https://ai.studio/apps/5770ca27-df59-4ed1-b504-816f2aab02e3
+## 개인정보 보호 개선
+- Vite 클라이언트 번들에 Gemini API 키를 삽입하던 구성을 제거했습니다.
+- 응원 문구 기능은 기기 내부의 예시 문구 순환으로 변경했습니다. 가족 기록을 생성형 AI 서비스에 자동 전송하지 않습니다.
+- 서버와 Vite 미리보기는 로컬 인터페이스에 바인딩합니다.
+- `.env`, SQLite 파일, 빌드 결과를 Git에서 제외합니다.
+- 이전 빌드에서 키가 노출되었다면 해당 키를 폐기하고 새 키로 교체하세요. 이 버전은 API 키가 필요하지 않습니다.
 
-## Run Locally
+서버 의존성 설치·실제 브라우저 검증은 운영자 환경에서 별도 필요합니다. 외부 접속을 허용하기 전 인증·인가·데이터 보호를 별도로 구현해야 합니다.
+## 2026-12-28 · 사용자 중심 개선
 
-**Prerequisites:**  Node.js
+감사 기록·추억·활동·기분을 가상 예시로 관리합니다.
+
+**[사용 안내 및 직접 검수 도구 열기](guide.html)** — 단계별 시나리오, 검수 체크리스트, 검수 TXT 내려받기.
+
+### 실제 사용 흐름
+1. 로컬 서버 시작
+2. 가상 감사 기록 작성
+3. 활동 상태 변경
+4. 삭제와 새로고침 확인
+
+### 검수할 항목
+- [ ] 서버 loopback
+- [ ] 빈 데이터
+- [ ] 파일/DB 제외
+- [ ] Gemini 요청에 민감정보 미포함
+
+### 사용 범위
+가족·아동·건강 정보는 공개 서버에 입력하지 않습니다. 인증 미구현.
+
+### UI/UX 참고 자료
+- [Primer CSS](https://github.com/primer/css) — 디자인 토큰과 명확한 컨트롤 계층 참고 (MIT).
+- [Tabler](https://github.com/tabler/tabler) — 반응형 대시보드·카드·상태 표시 패턴 참고.
+- [W3C WCAG 2.2: Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible), [Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum) — 키보드 초점과 조작 대상 크기 참고.
+
+위 자료의 설계 원칙만 참고하여 자체 코드를 작성했으며 원본 UI·이미지·라이브러리 코드의 복제나 새로운 외부 의존성 추가는 하지 않았습니다.
 
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+서버는 기본적으로 127.0.0.1에 바인딩되며 JSON 본문 크기를 제한합니다. `.env`와 로컬 DB를 Git에서 제외합니다. 실제 데이터는 넣지 마십시오. 네트워크 운영 전 인증·보안 설계가 별도로 필요합니다.

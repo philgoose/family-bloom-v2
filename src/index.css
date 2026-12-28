@@ -17,3 +17,7 @@ body {
 h1, h2, h3, h4, .serif {
   @apply font-serif;
 }
+
+/* Keyboard navigation */
+:where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid #2563eb;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}button,a{transition-duration:.01ms!important}}
